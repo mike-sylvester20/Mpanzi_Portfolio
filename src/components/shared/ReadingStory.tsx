@@ -1,6 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Photo, Arrow } from "./Editorial";
 import Counter from "@/components/animations/Counter";
 type Article = {
@@ -30,6 +36,7 @@ export default function ReadingStory({
 }: Props) {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const timeline = (index: number) => "--step-" + index;
   const full = id === "chapters",
     preview = id === "activities";
   useEffect(() => {
@@ -42,7 +49,8 @@ export default function ReadingStory({
       requested = -1,
       alive = true;
     function update() {
-      const middle = innerHeight * 0.52;
+      if (!alive) return;
+      const middle = Math.round(innerHeight * 0.52);
       const next = blocks.reduce(
         (i, block, n) => (block.getBoundingClientRect().top <= middle ? n : i),
         0,
@@ -69,10 +77,12 @@ export default function ReadingStory({
     }
     function observe() {
       observer?.disconnect();
-      const center = Math.round(innerHeight * 0.52);
+      // Keep the activation band inside even a temporarily collapsed viewport.
+      const height = Math.max(1, innerHeight);
+      const top = Math.min(Math.round(height * 0.52), height - 1);
+      const bottom = Math.max(0, height - top - 2);
       observer = new IntersectionObserver(update, {
-        rootMargin:
-          "-" + center + "px 0px -" + (innerHeight - center - 2) + "px 0px",
+        rootMargin: `${-top}px 0px ${-bottom}px 0px`,
       });
       blocks.forEach((block) => observer.observe(block));
       requested = -1;
@@ -94,7 +104,14 @@ export default function ReadingStory({
       id={id}
       className={"reading pad " + (id === "approach" ? "paper" : "dark")}
     >
-      <div className="wrap">
+      <div
+        className="wrap"
+        style={
+          {
+            "--steps": articles.map((_, i) => timeline(i)).join(","),
+          } as CSSProperties
+        }
+      >
         <div className="summary-side">
           <div className="eyebrow">
             <small>{index}</small>
@@ -110,7 +127,12 @@ export default function ReadingStory({
           <div className="stage photo" aria-hidden="true">
             <Photo name={photo} />
             {articles.map((a, i) => (
-              <div className="visual" data-current={active === i} key={a.title}>
+              <div
+                className="visual"
+                style={{ "--step": timeline(i) } as CSSProperties}
+                data-current={active === i}
+                key={a.title}
+              >
                 <Photo name={a.image} />
               </div>
             ))}
@@ -122,38 +144,41 @@ export default function ReadingStory({
             return (
               <article
                 key={a.title}
+                style={{ "--step": timeline(i) } as CSSProperties}
                 id={full ? a.id : preview ? "area-" + i : undefined}
               >
-                <div className="photo detail">
-                  <Photo name={a.detail} />
-                </div>
-                <div className="photo paired">
-                  <Photo name={a.image} />
-                </div>
-                <b>0{i + 1}</b>
-                <h3>
-                  {full ? (
-                    <>
-                      {a.title.slice(0, last)}
-                      <em>{a.title.slice(last)}</em>
-                    </>
-                  ) : (
-                    a.title
+                <div className="step">
+                  <div className="photo detail">
+                    <Photo name={a.detail} />
+                  </div>
+                  <div className="photo paired">
+                    <Photo name={a.image} />
+                  </div>
+                  <b>0{i + 1}</b>
+                  <h3>
+                    {full ? (
+                      <>
+                        {a.title.slice(0, last)}
+                        <em>{a.title.slice(last)}</em>
+                      </>
+                    ) : (
+                      a.title
+                    )}
+                  </h3>
+                  <p>{full ? a.body : a.summary}</p>
+                  {full && (
+                    <ul>
+                      {a.themes?.map((theme) => (
+                        <li key={theme}>{theme}</li>
+                      ))}
+                    </ul>
                   )}
-                </h3>
-                <p>{full ? a.body : a.summary}</p>
-                {full && (
-                  <ul>
-                    {a.themes?.map((theme) => (
-                      <li key={theme}>{theme}</li>
-                    ))}
-                  </ul>
-                )}
-                {preview && (
-                  <Link className="text-link" href={"/activities#" + a.id}>
-                    Explore {a.title.toLowerCase()} <Arrow />
-                  </Link>
-                )}
+                  {preview && (
+                    <Link className="text-link" href={"/activities#" + a.id}>
+                      Explore {a.title.toLowerCase()} <Arrow />
+                    </Link>
+                  )}
+                </div>
               </article>
             );
           })}

@@ -2,6 +2,7 @@
 @import "./home.css";
 @import "./pages.css";
 @import "./farm.css";
+@import "./motion.css";
 
 @font-face {
   font-family: Instrument;

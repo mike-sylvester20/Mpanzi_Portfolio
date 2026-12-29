@@ -1,3 +1,4 @@
+import { SectionNumber } from "@/components/animations/Counter";
 import Link from "next/link";
 import { Arrow, Photo } from "@/components/shared/Editorial";
 import Journey from "@/features/about/sections/Journey";
@@ -80,7 +81,9 @@ export default function AboutPage() {
       <Journey />
       <section className="paper pad">
         <div className="wrap">
-          <small>06 / Our people</small>
+          <small>
+            <SectionNumber value={6} /> / Our people
+          </small>
           <h2>
             Stewards of <em>the land</em>.
           </h2>

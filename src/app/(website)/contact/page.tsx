@@ -1,3 +1,4 @@
+import { SectionNumber } from "@/components/animations/Counter";
 import Link from "next/link";
 import Enquiry from "@/features/contact/components/Enquiry";
 import Location from "@/features/contact/components/Location";
@@ -68,7 +69,9 @@ export default function ContactPage() {
       <Location />
       <section className="pad paper">
         <div className="wrap faq">
-          <small>03 / FAQ</small>
+          <small>
+            <SectionNumber value={3} /> / FAQ
+          </small>
           <h2>
             Common <em>questions</em>.
           </h2>

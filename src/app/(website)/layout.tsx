@@ -1,3 +1,4 @@
+import ScrollReveals from "@/components/animations/ScrollReveals";
 import Link from "next/link";
 import Landscape from "@/features/home/animations/Landscape";
 import type { ReactNode } from "react";
@@ -14,6 +15,7 @@ export default function WebsiteLayout({ children }: { children: ReactNode }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <ScrollReveals />
     </>
   );
 }

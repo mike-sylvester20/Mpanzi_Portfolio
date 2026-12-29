@@ -1,0 +1,125 @@
+html:not([data-motion="on"])
+  :is(.future, .growth, .conversation, .farm-hero h1 span) {
+  animation: none;
+}
+[data-word] {
+  display: inline-block;
+}
+.number-window {
+  display: inline-block;
+  height: 1.25em;
+  vertical-align: bottom;
+  overflow: hidden;
+}
+.number-reel,
+.number-reel > span {
+  display: block;
+  line-height: 1.25;
+}
+.position {
+  line-height: 1.25;
+  white-space: nowrap;
+}
+html[data-motion="on"] .position .number-reel {
+  transition: transform 0.48s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.stories .step {
+  width: 100%;
+}
+@keyframes read-step {
+  0% {
+    opacity: 0.12;
+    transform: translateY(42px);
+  }
+  32%,
+  68% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0.12;
+    transform: translateY(-34px);
+  }
+}
+@keyframes stage-image {
+  entry 0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  entry 100%,
+  exit 0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  exit 100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes first-image {
+  0%,
+  exit 0% {
+    opacity: 1;
+    transform: none;
+  }
+  exit 100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@keyframes last-image {
+  entry 0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  entry 100%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html[data-motion="on"] .stories article {
+      view-timeline-name: var(--step);
+      view-timeline-axis: block;
+    }
+    html[data-motion="on"] .stories .step:not(:focus-within) {
+      animation: read-step linear both;
+      animation-timeline: view(block 0px);
+    }
+    @supports (timeline-scope: --chapter) {
+      html[data-motion="on"] .reading .wrap {
+        timeline-scope: var(--steps);
+      }
+      html[data-motion="on"] .stories article {
+        view-timeline-inset: 40% 36%;
+      }
+      html[data-motion="on"] .visual {
+        transition: none;
+        animation: stage-image linear both;
+        animation-timeline: var(--step);
+      }
+      html[data-motion="on"] .visual:first-of-type {
+        animation-name: first-image;
+      }
+      html[data-motion="on"] .visual:last-child {
+        animation-name: last-image;
+      }
+    }
+  }
+}
+html[data-motion="off"] :is(.visual, .number-reel) {
+  transition: none;
+}
+html[data-motion="off"] :is(.step, .visual, .seen em) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-setting input {
+    display: none;
+  }
+  .motion-setting::after {
+    content: " · System preference";
+  }
+}

@@ -1,3 +1,4 @@
+import { SectionNumber } from "@/components/animations/Counter";
 import Link from "next/link";
 import { Photo, Arrow } from "@/components/shared/Editorial";
 import Gallery from "@/features/gallery/components/Gallery";
@@ -60,7 +61,9 @@ export default function FarmWalk() {
       <Gallery field />
       <section className="farm-close" data-landscape>
         <div className="wrap">
-          <small>04 / Get involved</small>
+          <small>
+            <SectionNumber value={4} /> / Get involved
+          </small>
           <h2>
             Work with <em>Mpanzi.</em>
           </h2>

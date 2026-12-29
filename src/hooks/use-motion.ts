@@ -4,15 +4,15 @@ const key = "mpanzi-motion";
 const query = "(prefers-reduced-motion: reduce)";
 let session: boolean | undefined;
 export function allowMotion() {
+  if (matchMedia(query).matches) return false;
   try {
     const saved = localStorage.getItem(key);
     if (saved !== null) return saved === "on";
   } catch {}
   return (
     session ??
-    (!matchMedia(query).matches &&
-      !(navigator as Navigator & { connection?: { saveData?: boolean } })
-        .connection?.saveData)
+    !(navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection?.saveData
   );
 }
 export function setMotion(on: boolean) {

@@ -14,7 +14,12 @@ export default function HomePage() {
           <div>
             <small>01 / Introduction</small>
             <h2>
-              Agriculture is where <em>our story</em> begins.
+              <span data-word>Agriculture</span> <span data-word>is</span>{" "}
+              <span data-word>where</span>{" "}
+              <em>
+                <span data-word>our</span> <span data-word>story</span>
+              </em>{" "}
+              <span data-word>begins.</span>
             </h2>
             <p>
               Mpanzi Agrico is a Tanzanian agribusiness rooted in Mkuranga. We

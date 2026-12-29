@@ -22,8 +22,8 @@ export default function BackToTop({ hidden }: { hidden: boolean }) {
       observer?.disconnect();
       overlapping.clear();
       const style = getComputedStyle(button),
-        right = parseFloat(style.right),
-        bottom = parseFloat(style.bottom);
+        right = parseFloat(style.right) || 16,
+        bottom = parseFloat(style.bottom) || 18;
       button.style.visibility = "visible";
       observer = new IntersectionObserver(
         (entries) => {
@@ -40,7 +40,7 @@ export default function BackToTop({ hidden }: { hidden: boolean }) {
             -bottom,
             right + 48 - innerWidth,
           ]
-            .map((v) => v + "px")
+            .map((v) => Math.round(v) + "px")
             .join(" "),
         },
       );

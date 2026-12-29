@@ -1,3 +1,4 @@
+import { SectionNumber } from "@/components/animations/Counter";
 import Link from "next/link";
 import Newsletter from "@/features/newsletter/components/Newsletter";
 import { Arrow } from "@/components/shared/Editorial";
@@ -7,7 +8,9 @@ export default function Updates() {
       <section id="careers" data-landscape>
         <div className="wrap">
           <div className="callout">
-            <small>05 / Careers</small>
+            <small>
+              <SectionNumber value={5} /> / Careers
+            </small>
             <h2>
               Grow <em>with us</em>.
             </h2>

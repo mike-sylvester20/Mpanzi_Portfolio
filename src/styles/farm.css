@@ -130,7 +130,7 @@
 }
 .farm-hero h1 span {
   display: block;
-  animation: lift 0.5s ease both;
+  animation: line-in 0.76s cubic-bezier(0.2, 0.75, 0.22, 1) both;
 }
 .farm-hero h1 span + span {
   animation-delay: 0.13s;
@@ -185,7 +185,7 @@
   animation: uncover 0.55s ease;
 }
 .future {
-  animation: uncover 0.6s steps(7, end);
+  animation: uncover 0.72s steps(7, end);
 }
 @keyframes uncover {
   from {
@@ -193,6 +193,16 @@
   }
   to {
     clip-path: inset(-10% 0 -12% 0);
+  }
+}
+@keyframes line-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(15px);
+  }
+  to {
+    clip-path: inset(-8% -4% -16%);
+    transform: none;
   }
 }
 @keyframes lift {
@@ -287,11 +297,4 @@ html[data-motion="off"]
 }
 html[data-motion="off"] .visual {
   transition: none;
-}
-.position > span {
-  display: inline-block;
-  animation: lift 0.28s ease;
-}
-html[data-motion="off"] .position > span {
-  animation: none;
 }
