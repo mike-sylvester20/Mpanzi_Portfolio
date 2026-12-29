@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Landscape from "@/features/home/animations/Landscape";
 import type { ReactNode } from "react";
 import Header from "@/components/layouts/website/Header";
@@ -6,9 +7,9 @@ export default function WebsiteLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <div id="top" tabIndex={-1} aria-label="Page start" role="group" />
-      <a className="skip" href="#main">
+      <Link className="skip" href="#main">
         Skip to content
-      </a>
+      </Link>
       <Landscape />
       <Header />
       <main id="main">{children}</main>

@@ -20,17 +20,17 @@ export default function FarmWalk() {
               Follow the growing season through the fields, grazing land and
               daily work of a farm in Mkuranga.
             </p>
-            <a className="btn" href="#chapters">
+            <Link className="btn" href="#chapters">
               Explore the work ↓
-            </a>
+            </Link>
           </div>
           <nav aria-label="Activity chapters">
             {areas.map((area, i) => (
-              <a key={area.id} href={"#" + area.id}>
+              <Link key={area.id} href={"#" + area.id}>
                 <b>0{i + 1}</b>
                 {area.title}
                 <span aria-hidden>↘</span>
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Enquiry from "@/features/contact/components/Enquiry";
 import Location from "@/features/contact/components/Location";
 import { Accordion } from "@/components/shared/Editorial";
@@ -56,9 +57,9 @@ export default function ContactPage() {
               <b>Physical location</b>
               {address}
             </address>
-            <a className="text-link" href="#location">
+            <Link className="text-link" href="#location">
               Find us on the map ↓
-            </a>
+            </Link>
           </div>
           <Enquiry />
         </div>

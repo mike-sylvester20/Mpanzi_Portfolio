@@ -47,10 +47,12 @@ export default function ReadingStory({
         (i, block, n) => (block.getBoundingClientRect().top <= middle ? n : i),
         0,
       );
+      const top = blocks[next].getBoundingClientRect().top;
+      const desktop = images[next].offsetWidth > 0;
+      if (top < innerHeight) blocks[next].classList.add("seen");
       if (requested === next) return;
       requested = next;
-      blocks[next].classList.add("seen");
-      if (!images[next].offsetWidth) {
+      if (!desktop) {
         setActive(next);
         return;
       }
@@ -96,9 +98,7 @@ export default function ReadingStory({
         <div className="summary-side">
           <div className="eyebrow">
             <small>{index}</small>
-            <span className="position">
-              0{active + 1} / <Counter total={articles.length} label="" />
-            </span>
+            <Counter current={active + 1} total={articles.length} />
           </div>
           <h2>{title}</h2>
           <p>{intro}</p>

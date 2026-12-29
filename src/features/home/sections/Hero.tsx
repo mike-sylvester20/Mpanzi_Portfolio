@@ -27,9 +27,9 @@ export default function Hero() {
           </div>
         </div>
         <div className="panels">
-          <a className="scroll-hint" href="#intro">
+          <Link className="scroll-hint" href="#intro">
             ↓ &nbsp; Scroll to explore
-          </a>
+          </Link>
           {areas.map(({ title, image, id }, i) => (
             <Link
               className="panel glass"

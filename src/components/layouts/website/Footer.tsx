@@ -40,7 +40,7 @@ export default function Footer() {
               </Link>
             ))}
           </div>
-          <a href="#top">Back to top ↑</a>
+          <Link href="#top">Back to top ↑</Link>
         </div>
         <div className="legal">
           <span>© 2026 Mpanzi Agrico. All rights reserved.</span>

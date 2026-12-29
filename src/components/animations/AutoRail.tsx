@@ -18,18 +18,20 @@ export default function AutoRail({
   const motion = useMotion();
   function move(by: number) {
     const w = length.current;
-    if (!w) return;
+    const track = ref.current;
+    if (!w || !track) return;
     position.current = (((position.current + by) % w) + w) % w;
-    ref.current!.style.transform =
-      "translate3d(" + -position.current + "px,0,0)";
+    track.style.transform = "translate3d(" + -position.current + "px,0,0)";
   }
   useEffect(() => {
     const track = ref.current!,
       group = track.firstElementChild!;
     let frame = 0,
       last = 0,
-      visible = false;
+      visible = false,
+      disposed = false;
     function tick(time: number) {
+      if (disposed || ref.current !== track) return;
       if (time >= resume.current && drag.current === null)
         move((Math.max(0, time - last) * speed) / 1000);
       last = time;
@@ -37,7 +39,7 @@ export default function AutoRail({
     }
     function sync() {
       cancelAnimationFrame(frame);
-      if (visible && motion && !document.hidden) {
+      if (!disposed && visible && motion && !document.hidden) {
         last = performance.now();
         frame = requestAnimationFrame(tick);
       }
@@ -58,6 +60,8 @@ export default function AutoRail({
     document.addEventListener("visibilitychange", sync);
     return () => {
       cancelAnimationFrame(frame);
+      disposed = true;
+      drag.current = null;
       size.disconnect();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
@@ -66,7 +70,6 @@ export default function AutoRail({
   return (
     <div
       className="strip"
-      data-still={!motion}
       tabIndex={0}
       role="region"
       aria-label={label + ". Use left and right arrow keys to browse."}

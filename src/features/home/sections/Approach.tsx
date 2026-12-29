@@ -31,7 +31,6 @@ export default function Approach() {
     <ReadingStory
       id="approach"
       index="03 / Our approach"
-
       title={
         <>
           What <em>guides us</em> each season.

@@ -16,7 +16,7 @@ const details = [
 ];
 export default function Gallery({ field = false }: { field?: boolean }) {
   return (
-    <section className="forest pad" id="life">
+    <section className="forest pad" id={field ? "in-the-field" : "life"}>
       <div className="wrap">
         <small>{field ? "03 / Field notes" : "04 / Life at Mpanzi"}</small>
         <h2>

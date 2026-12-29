@@ -273,7 +273,8 @@
   }
 }
 @media (max-width: 480px) {
-  .brand span {
+  .floating .brand span,
+  dialog .brand span {
     width: 102px;
   }
   .panels .panel > div:last-child {
@@ -287,6 +288,10 @@ html[data-motion="off"]
 html[data-motion="off"] .visual {
   transition: none;
 }
-.strip[data-still="true"] .track > div[inert] {
-  visibility: hidden;
+.position > span {
+  display: inline-block;
+  animation: lift 0.28s ease;
+}
+html[data-motion="off"] .position > span {
+  animation: none;
 }

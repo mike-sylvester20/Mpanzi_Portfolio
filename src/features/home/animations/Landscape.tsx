@@ -10,10 +10,11 @@ export default function Landscape() {
   const refresh = useRef(() => {});
   const path = usePathname();
   const motion = useMotion();
-  const playing = motion;
+
   useEffect(() => {
     const node = canvas.current!;
     const visible = new Set<Element>();
+    let disposed = false;
     let draw = plant(node),
       frame = 0,
       last = 0;
@@ -28,7 +29,7 @@ export default function Landscape() {
     }
     function sync() {
       cancelAnimationFrame(frame);
-      if (running.current && visible.size && !document.hidden) {
+      if (!disposed && running.current && visible.size && !document.hidden) {
         last = performance.now();
         frame = requestAnimationFrame(render);
       }
@@ -56,6 +57,7 @@ export default function Landscape() {
     document.addEventListener("visibilitychange", sync);
     window.addEventListener("resize", resize);
     return () => {
+      disposed = true;
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
@@ -63,9 +65,9 @@ export default function Landscape() {
     };
   }, [path]);
   useEffect(() => {
-    running.current = playing;
+    running.current = motion;
     refresh.current();
-  }, [playing]);
+  }, [motion]);
   return (
     <>
       <div className="landscape" aria-hidden="true">
