@@ -66,6 +66,7 @@ export default function AutoRail({
   return (
     <div
       className="strip"
+      data-still={!motion}
       tabIndex={0}
       role="region"
       aria-label={label + ". Use left and right arrow keys to browse."}

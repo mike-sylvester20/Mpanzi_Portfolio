@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { useMotion } from "@/hooks/use-motion";
+import { usePathname } from "next/navigation";
 import { plant } from "./grass";
 export default function Landscape() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const elapsed = useRef(0);
   const running = useRef(false);
   const refresh = useRef(() => {});
+  const path = usePathname();
   const motion = useMotion();
   const playing = motion;
   useEffect(() => {
@@ -17,7 +19,7 @@ export default function Landscape() {
       last = 0;
     draw(elapsed.current);
     function render(now: number) {
-      if (now - last >= 40) {
+      if (now - last >= 1000 / (innerWidth <= 760 ? 16 : 20) - 1) {
         elapsed.current += Math.min(80, now - last) / 1000;
         last = now;
         draw(elapsed.current);
@@ -31,7 +33,12 @@ export default function Landscape() {
         frame = requestAnimationFrame(render);
       }
     }
+    let width = innerWidth,
+      height = innerHeight;
     function resize() {
+      if (width === innerWidth && Math.abs(height - innerHeight) < 130) return;
+      width = innerWidth;
+      height = innerHeight;
       draw = plant(node);
       draw(elapsed.current);
     }
@@ -54,7 +61,7 @@ export default function Landscape() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [path]);
   useEffect(() => {
     running.current = playing;
     refresh.current();

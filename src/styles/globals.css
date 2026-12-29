@@ -1,6 +1,7 @@
 @import "tailwindcss" source("../");
 @import "./home.css";
 @import "./pages.css";
+@import "./farm.css";
 
 @font-face {
   font-family: Instrument;
@@ -233,8 +234,8 @@ img {
   font-size: 22px;
 }
 .glass {
-  background: #102d1bc9;
-  backdrop-filter: blur(12px);
+  background: #102d1bea;
+
   border: 1px solid #b7ceaa4f;
   border-radius: 100px;
   color: var(--color-ivory-text);
@@ -275,11 +276,29 @@ img {
   pointer-events: auto;
 }
 .brand {
-  padding: 8px 17px 8px 12px;
-  font-size: 18px;
-  letter-spacing: -0.04em;
-  font-weight: 500;
-  gap: 6px;
+  background: #02311d;
+  border-radius: 100px;
+  padding: 10px 17px;
+  border: 1px solid #ffffff30;
+}
+.brand span {
+  display: block;
+  width: 119px;
+  aspect-ratio: 510/112;
+  overflow: hidden;
+}
+.brand img {
+  width: 118.824%;
+  max-width: none;
+  height: auto;
+  transform: translate(-7.25%, -39.87%);
+}
+.footer-grid .brand {
+  display: inline-flex;
+  margin: 0 0 16px;
+}
+.footer-grid [aria-current] {
+  color: var(--lime);
 }
 .desktop-nav {
   display: flex;
@@ -376,11 +395,7 @@ footer {
   color: var(--sage);
   font-size: 13px;
 }
-.wordmark {
-  font: 260px var(--font-display);
-  fill: var(--sage);
-  width: 100%;
-}
+
 .accordion {
   margin-top: 32px;
 }
@@ -502,11 +517,18 @@ dialog:popover-open {
   padding: 9px 12px;
   white-space: nowrap;
 }
-dialog .motion-setting {
-  border: 1px solid #829887;
-  border-radius: 99px;
-  margin-bottom: 18px;
+.motion-setting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
   min-height: 44px;
+  padding-left: 0;
+}
+.motion-setting input {
+  accent-color: var(--lime);
+  width: 17px;
+  height: 17px;
 }
 dialog p {
   font-size: 14px;

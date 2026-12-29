@@ -1,3 +1,4 @@
+import Landscape from "@/features/home/animations/Landscape";
 import type { ReactNode } from "react";
 import Header from "@/components/layouts/website/Header";
 import Footer from "@/components/layouts/website/Footer";
@@ -8,6 +9,7 @@ export default function WebsiteLayout({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Landscape />
       <Header />
       <main id="main">{children}</main>
       <Footer />

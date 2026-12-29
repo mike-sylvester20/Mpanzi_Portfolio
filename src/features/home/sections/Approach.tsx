@@ -1,4 +1,4 @@
-import ReadingStory from "./ReadingStory";
+import ReadingStory from "@/components/shared/ReadingStory";
 const principles = [
   [
     "Responsible agriculture",
@@ -31,7 +31,7 @@ export default function Approach() {
     <ReadingStory
       id="approach"
       index="03 / Our approach"
-      count="commitments"
+
       title={
         <>
           What <em>guides us</em> each season.
@@ -39,7 +39,18 @@ export default function Approach() {
       }
       intro="These are the commitments we aim to bring to our fields, our herds and the communities around us."
       photo="home/meadow"
-      articles={principles}
+      articles={principles.map(([title, summary, image], i) => ({
+        title,
+        summary,
+        image,
+        detail: [
+          "agriculture/crops",
+          "home/meadow",
+          "about/coast",
+          "agriculture/tractor",
+          "team/field",
+        ][i],
+      }))}
     />
   );
 }

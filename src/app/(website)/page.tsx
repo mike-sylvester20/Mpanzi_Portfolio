@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Landscape from "@/features/home/animations/Landscape";
 import Hero from "@/features/home/sections/Hero";
 import { Photo, Arrow } from "@/components/shared/Editorial";
 import Activities from "@/features/activities/components/Activities";
@@ -9,7 +8,6 @@ import Updates from "@/features/home/sections/Updates";
 export default function HomePage() {
   return (
     <>
-      <Landscape />
       <Hero />
       <section className="paper pad" id="intro">
         <div className="wrap split">

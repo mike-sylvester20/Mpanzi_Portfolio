@@ -4,12 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import { links, address } from "@/config/site";
 import { Arrow } from "@/components/shared/Editorial";
-import { useMotion, setMotion } from "@/hooks/use-motion";
+import Brand from "./Brand";
 import BackToTop from "./BackToTop";
 
 export default function Header() {
-  const path = usePathname(),
-    motion = useMotion();
+  const path = usePathname();
   const modal = useRef<HTMLDialogElement>(null),
     trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -61,37 +60,13 @@ export default function Header() {
       {url === "/contact" && <Arrow />}
     </Link>
   ));
-  const setting = (
-    <button
-      type="button"
-      className="motion-setting"
-      onClick={() => setMotion(!motion)}
-    >
-      {motion ? "Pause motion" : "Resume motion"}
-    </button>
-  );
   return (
     <>
       <header className="floating">
         <div className="wrap bar">
-          <Link className="brand glass" href="/">
-            <svg
-              width="25"
-              height="25"
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="var(--lime)"
-              strokeLinecap="round"
-              strokeWidth="1.75"
-              aria-hidden="true"
-            >
-              <path d="M16 4C10.5 4 6 8.5 6 14C6 21 16 28 16 28S26 21 26 14C26 8.5 21.5 4 16 4ZM16 9V23M16 14Q13 14 11 11.5M16 17Q19 17 21 14.5" />
-            </svg>
-            Mpanzi Agrico
-          </Link>
+          <Brand />
           <nav aria-label="Primary" className="desktop-nav glass">
             {nav.slice(0, -1)}
-            {setting}
           </nav>
           <Link href="/contact" className="btn nav-cta">
             Get in Touch <Arrow />
@@ -139,7 +114,7 @@ export default function Header() {
         }}
       >
         <div className="bar">
-          <small>Navigation</small>
+          <Brand />
           <button
             className="round"
             aria-label="Close navigation"
@@ -151,7 +126,6 @@ export default function Header() {
         </div>
         <nav>{nav}</nav>
         <div>
-          {setting}
           <p>{address}</p>
         </div>
       </dialog>

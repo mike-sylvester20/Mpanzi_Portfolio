@@ -3,17 +3,20 @@ export function Photo({
   name,
   alt = "",
   priority = false,
+  compact = false,
 }: {
   name: string;
   alt?: string;
   priority?: boolean;
+  compact?: boolean;
 }) {
   return (
     <Image
       src={"/images/" + name + ".webp"}
       alt={alt}
       fill
-      unoptimized
+      unoptimized={!compact}
+      sizes={compact ? "(max-width:760px) 30vw, 240px" : undefined}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       draggable={false}

@@ -30,13 +30,16 @@ const faq = [
 export default function ContactPage() {
   return (
     <>
-      <section className="contact-hero">
+      <section className="contact-hero" data-landscape>
         <div className="wrap">
           <small>Contact • Mkuranga, Tanzania</small>
           <h1>
             Let’s start
             <br />
-            <em>a conversation</em>.
+            <em>
+              a <span className="conversation">conversation</span>
+            </em>
+            .
           </h1>
         </div>
       </section>
@@ -60,6 +63,7 @@ export default function ContactPage() {
           <Enquiry />
         </div>
       </section>
+      <div data-landscape className="opening" />
       <Location />
       <section className="pad paper">
         <div className="wrap faq">

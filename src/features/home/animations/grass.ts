@@ -5,8 +5,8 @@ export function plant(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => {};
   const w = (canvas.width = Math.min(
-    1400,
-    Math.round(innerWidth * Math.min(devicePixelRatio, 2)),
+    1000,
+    Math.round(innerWidth * Math.min(devicePixelRatio, 1.25)),
   ));
   const h = (canvas.height = Math.round(
     ((w * innerHeight) / innerWidth) * 0.7,
@@ -23,22 +23,27 @@ export function plant(canvas: HTMLCanvasElement) {
   ];
   const bands = Array.from({ length: 14 }, (_, row) => {
     const d = (row + 1) / 14;
-    return Array.from({ length: Math.floor(w * (0.46 - 0.3 * d)) }, () => {
-      const x = Math.random() * 1.12 - 0.06;
-      const y = (row + Math.random()) / 13;
-      const len =
-        (0.025 + d * 0.075 + d * d * 0.235) * h * (0.35 + Math.random() * 0.8);
-      return {
-        x: x * w,
-        y: y * h,
-        len,
-        tilt: Math.random() - 0.58,
-        phase: Math.random() * 6.28,
-        width: (0.6 + Math.random() * 2) * (0.55 + 2.1 * d * d),
-        color: colors[Math.floor(Math.random() * 7)],
-        depth: d,
-      };
-    });
+    return Array.from(
+      { length: Math.floor(w * (row < 7 ? 0 : 0.115 + d * 0.026)) },
+      () => {
+        const x = Math.random() * 1.12 - 0.06;
+        const y = (row + Math.random()) / 13;
+        const len =
+          (0.025 + d * 0.075 + d * d * 0.235) *
+          h *
+          (0.35 + Math.random() * 0.8);
+        return {
+          x: x * w,
+          y: y * h,
+          len,
+          tilt: Math.random() - 0.58,
+          phase: Math.random() * 6.28,
+          width: (0.8 + Math.random() * 2.35) * (0.55 + 2.1 * d * d),
+          color: colors[Math.floor(Math.random() * 7)],
+          depth: d,
+        };
+      },
+    );
   });
   return (t: number) => {
     ctx.clearRect(0, 0, w, h);

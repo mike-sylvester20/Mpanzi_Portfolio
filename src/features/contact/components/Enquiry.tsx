@@ -12,7 +12,12 @@ const categories = [
 ];
 function Category() {
   const query = useSearchParams();
-  const value = query.get("category") === "careers" ? "Careers" : categories[0];
+  const value =
+    query.get("category") === "careers"
+      ? "Careers"
+      : query.get("category") === "business"
+        ? categories[1]
+        : categories[0];
   return (
     <select key={value} defaultValue={value} required>
       {categories.map((x) => (

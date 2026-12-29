@@ -22,13 +22,27 @@ export function mount(
       ]);
   const path = geoPath(projection);
   const [land, lines, tanzania, leader, label] = svg.children;
-  let camera: Camera = { lon: -23, lat: 5, zoom: 0.76 },
+  let camera: Camera = { ...east },
     frame = 0,
     local = false;
   let finish = () => {};
+  let lastRotation = "";
   function draw() {
     const { lon, lat, zoom } = camera;
-    projection.rotate([-lon, -lat]).scale(274 * zoom);
+    const shift =
+      lon === east.lon && lat === east.lat
+        ? "translate(" + -4 * (zoom - 1) + "%," + -9 * (zoom - 1) + "%) "
+        : "";
+    svg.style.transform = shift + "scale(" + zoom + ")";
+    svg.parentElement!.style.setProperty("--globe-scale", svg.style.transform);
+    svg.classList.toggle(
+      "settled",
+      geoDistance([lon, lat], [35, -6]) < 1.5 && zoom < 3,
+    );
+    const rotation = lon + "," + lat;
+    if (rotation === lastRotation) return;
+    lastRotation = rotation;
+    projection.rotate([-lon, -lat]).scale(274);
     land.setAttribute("d", world.features.map((f) => path(f)).join(""));
     lines.setAttribute("d", path(grid)!);
     tanzania.setAttribute("d", path(country) ?? "");
@@ -41,11 +55,6 @@ export function mount(
     label.setAttribute("x", String(x + dir * 42));
     label.setAttribute("y", String(y + 68));
     label.setAttribute("text-anchor", dir === 1 ? "start" : "end");
-    svg.classList.toggle(
-      "settled",
-      geoDistance([lon, lat], [35, -6]) < 1.5 && y < 510 && zoom < 3,
-    );
-    svg.parentElement!.style.setProperty("--size", 91.333 * zoom + "%");
   }
   function stop() {
     cancelAnimationFrame(frame);
@@ -69,7 +78,7 @@ export function mount(
     };
     function step(now: number) {
       const u = limit((now - start) / ms, 0, 1);
-      if (u >= 1 || !allowMotion()) {
+      if (u >= 1 || document.hidden) {
         finish();
         return;
       }
@@ -82,12 +91,16 @@ export function mount(
       draw();
       frame = requestAnimationFrame(step);
     }
-    step(start);
+    if (allowMotion()) step(start);
+    else finish();
   }
   function key(k: string) {
     if (k === "Escape" || (local && k === "-")) glide(east, 560);
-    else if (k === "Enter") glide({ lon: 35, lat: -6, zoom: 4 }, 850, true);
-    else if (
+    else if (k === "Enter") {
+      if (Math.abs(camera.lon - 30) > 1 || Math.abs(camera.lat - 5) > 1)
+        camera = { ...east };
+      glide({ ...east, zoom: 4 }, 740, true);
+    } else if (
       !local &&
       [
         "+",
@@ -148,7 +161,7 @@ export function mount(
     if (span > 0)
       camera.zoom = limit((camera.zoom * distance()) / span, 0.75, 5);
     else {
-      const scale = 145 / svg.getBoundingClientRect().width / camera.zoom;
+      const scale = 145 / svg.clientWidth / camera.zoom;
       camera.lon -= (e.clientX - before.clientX) * scale;
       camera.lat = limit(
         camera.lat + (e.clientY - before.clientY) * scale,
@@ -163,7 +176,7 @@ export function mount(
     if (!points.delete(e.pointerId)) return;
     if (!moved && selected && e.type === "pointerup") key("Enter");
   }
-  glide(east, 2000);
+  draw();
   svg.classList.add("loaded");
   svg.addEventListener("pointerdown", down);
   svg.addEventListener("pointermove", move);

@@ -16,7 +16,7 @@ export const address = [
 export const links = [
   ["Home", "/"],
   ["About Us", "/about"],
-  ["Our Activities", "/#activities"],
+  ["Our Activities", "/activities"],
   ["Careers", "/#careers"],
   ["Insights", "/#insights"],
   ["Get in Touch", "/contact"],

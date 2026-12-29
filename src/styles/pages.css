@@ -1,21 +1,22 @@
 .people-hero {
   position: relative;
   display: flex;
-  align-items: end;
+  align-items: start;
   min-height: 96svh;
-  padding-block: 160px 7vh;
-  background: #142d1d;
+  padding-block: max(124px, 19svh) 35svh;
+
   isolation: isolate;
 }
 .people-hero img {
   z-index: -2;
+  mask-image: linear-gradient(black 18%, transparent 64%);
 }
 .people-hero:before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, #031809fa, #03180919 77%),
+    linear-gradient(#031809aa, transparent 72%),
     linear-gradient(90deg, #03180970, transparent 80%);
   z-index: -1;
 }
@@ -123,7 +124,8 @@
 .sphere:after {
   content: "";
   position: absolute;
-  width: var(--size);
+  width: 91.333%;
+  transform: var(--globe-scale, scale(1));
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
@@ -185,8 +187,9 @@
   border: 1px solid var(--ink);
 }
 .contact-hero {
-  background: linear-gradient(#102d1b, #07150d);
-  padding: 150px 0 72px;
+  background: linear-gradient(120deg, #062a1cba, transparent 90%);
+  min-height: 81svh;
+  padding: max(140px, 21svh) 0 72px;
 }
 .contact-grid.split {
   align-items: start;

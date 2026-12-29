@@ -24,14 +24,17 @@ const roles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="people-hero">
+      <section className="people-hero" data-landscape>
         <Photo name="team/field" priority />
         <div className="wrap">
           <small>About Mpanzi Agrico</small>
           <h1>
             The people behind
             <br />
-            <em>the growth</em>.
+            <em>
+              the <span className="growth">growth</span>
+            </em>
+            .
           </h1>
           <p>
             Rooted in Mkuranga, Coast Region, Mpanzi Agrico brings together
@@ -112,6 +115,7 @@ export default function AboutPage() {
           <Globe />
         </div>
       </section>
+      <div className="opening" data-landscape />
       <section className="paper pad closing">
         <h2>
           Let’s grow <em>together</em>.

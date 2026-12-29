@@ -1,46 +1,59 @@
+"use client";
+import { useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { links, address } from "@/config/site";
+import { areas } from "@/features/activities/content";
+import { useMotion, setMotion } from "@/hooks/use-motion";
+import Brand from "./Brand";
 export default function Footer() {
+  const path = usePathname(),
+    motion = useMotion();
+  useEffect(() => {
+    document.documentElement.dataset.motion = motion ? "on" : "off";
+  }, [motion]);
   return (
     <footer className="forest">
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h3>Mpanzi Agrico</h3>
+            <Brand />
             <p>{address}</p>
           </div>
           <div>
             <small>Company</small>
-            {[0, 1, 3, 5].map((i) => (
-              <Link key={i} href={links[i][1]}>
-                {i === 5 ? "Contact Us" : links[i][0]}
+            {links.map(([title, url]) => (
+              <Link
+                key={url}
+                href={url}
+                aria-current={path === url ? "page" : undefined}
+              >
+                {title}
               </Link>
             ))}
           </div>
           <div>
             <small>Activities</small>
-            {[
-              "Crop Production",
-              "Livestock Farming",
-              "Agricultural Operations",
-            ].map((v, i) => (
-              <Link key={v} href={"/#area-" + i}>
-                {v}
+            {areas.map((a) => (
+              <Link key={a.id} href={"/activities#" + a.id}>
+                {a.title}
               </Link>
             ))}
-            <Link href="/#insights">Insights</Link>
           </div>
           <a href="#top">Back to top ↑</a>
         </div>
         <div className="legal">
-          © 2026 Mpanzi Agrico. All rights reserved.{" "}
+          <span>© 2026 Mpanzi Agrico. All rights reserved.</span>
           <span>Illustrative imagery for design review.</span>
+          <label className="motion-setting">
+            <input
+              type="checkbox"
+              checked={!motion}
+              onChange={(e) => setMotion(!e.target.checked)}
+            />{" "}
+            Reduce motion
+          </label>
         </div>
-        <svg aria-hidden="true" viewBox="0 0 1000 205" className="wordmark">
-          <text x="0" y="193" textLength="1000" lengthAdjust="spacingAndGlyphs">
-            MPANZI
-          </text>
-        </svg>
       </div>
     </footer>
   );

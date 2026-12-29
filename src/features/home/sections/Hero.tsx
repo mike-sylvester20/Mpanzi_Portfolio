@@ -1,3 +1,4 @@
+import { areas } from "@/features/activities/content";
 import Link from "next/link";
 import { Photo, Arrow } from "@/components/shared/Editorial";
 export default function Hero() {
@@ -9,7 +10,7 @@ export default function Hero() {
           <h1>
             <span>Rooted in nature.</span>{" "}
             <span>
-              <em>Growing</em> the future.
+              <em>Growing</em> the <span className="future">future.</span>
             </span>
           </h1>
           <p>
@@ -17,9 +18,9 @@ export default function Hero() {
             livestock and crop production in Tanzania.
           </p>
           <div className="actions">
-            <a className="btn" href="#activities">
+            <Link className="btn" href="/activities">
               Explore our activities
-            </a>
+            </Link>
             <Link className="btn glass" href="/about">
               Discover Mpanzi
             </Link>
@@ -29,22 +30,22 @@ export default function Hero() {
           <a className="scroll-hint" href="#intro">
             ↓ &nbsp; Scroll to explore
           </a>
-          {[
-            ["Crop Production", "Crops", "agriculture/crops", "#area-0"],
-            ["Livestock Farming", "Livestock", "livestock/cattle", "#area-1"],
-            ["Farm Life", "Farm Life", "team/field", "#life"],
-          ].map(([title, short, img, target], i) => (
-            <a className="panel glass" href={target} key={title}>
+          {areas.map(({ title, image, id }, i) => (
+            <Link
+              className="panel glass"
+              href={"/activities#" + id}
+              key={title}
+            >
               <div className="photo">
-                <Photo name={img} priority />
+                <Photo name={image} compact />
               </div>
               <div>
                 <b>0{i + 1}</b>
                 <span>{title}</span>
-                <span>{short}</span>
+                <span>{["Crops", "Livestock", "Operations"][i]}</span>
                 <Arrow />
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
