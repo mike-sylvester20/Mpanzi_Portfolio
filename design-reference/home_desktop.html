@@ -1,0 +1,727 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mpanzi Agrico — Rooted in nature. Growing the future.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-ground': '#07150D',
+        'deep-forest': '#102D1B',
+        'botanical-green': '#245C36',
+        'electric-lime': '#D4FF3F',
+        'soft-sage': '#B7CEAA',
+        'warm-ivory': '#F7F5EC',
+        'ivory-text': '#F8F8F2',
+        'forest-ink': '#101B14',
+        'accent': '#D4FF3F',
+        'on-accent': '#101B14',
+        'surface-container-dark': '#101F16',
+        'surface-container-high-dark': '#193623',
+        'outline-dark': '#304D39',
+        'outline-light': '#C2C8C0',
+        'muted-sage': '#9FAFA2',
+        'muted-forest': '#3B4A40',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#245C36',
+        'on-success': '#F8F8F2',
+        'light-primary': '#245C36',
+        'light-on-primary': '#F8F8F2',
+        'light-surface': '#F7F5EC',
+        'light-surface-container': '#ECF2EA',
+        'light-on-surface': '#101B14',
+        'light-on-surface-variant': '#3B4A40',
+        'light-outline': '#C2C8C0',
+        'dark-primary': '#D4FF3F',
+        'dark-on-primary': '#101B14',
+        'dark-surface': '#07150D',
+        'dark-surface-container': '#102D1B',
+        'dark-on-surface': '#F8F8F2',
+        'dark-on-surface-variant': '#B7CEAA',
+        'dark-outline': '#304D39',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '112px',
+        'page-margin': '20px',
+        'page-margin-desktop': '80px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['88px', { lineHeight: '84px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '35px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '31px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md-mobile': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '420ms',
+        'surface-exit': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes slowDrift {
+      0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); }
+      50% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+    }
+    .hero-motion { animation: slowDrift 18s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-motion { animation: none; }
+      * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian-ground text-ivory-text font-body antialiased selection:bg-electric-lime selection:text-on-accent overflow-x-hidden">
+
+  <!-- GLOBAL FLOATING NAVIGATION -->
+  <header id="site-header" class="fixed top-gutter-lg left-0 right-0 z-50 px-page-margin-desktop transition-colors duration-surface-enter">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand Logo & Wordmark -->
+      <a href="HomeDesktop.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-deep-forest/70 backdrop-blur-md border border-soft-sage/20 text-ivory-text hover:border-electric-lime/60 transition-colors duration-state-change">
+        <svg class="w-6 h-6 text-electric-lime shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 4C10.5 4 6 8.5 6 14C6 21 16 28 16 28C16 28 26 21 26 14C26 8.5 21.5 4 16 4Z" stroke="currentColor" stroke-width="1.75"></path>
+          <path d="M16 9V23M16 14C13 14 11 11.5 11 11.5M16 17C19 17 21 14.5 21 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight whitespace-nowrap">Mpanzi Agrico</span>
+      </a>
+
+      <!-- Centre: Translucent Rounded Glass Capsule -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-deep-forest/70 backdrop-blur-md border border-soft-sage/20">
+        <a href="HomeDesktop.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high-dark text-ivory-text font-label text-label-lg whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-electric-lime" aria-hidden="true"></span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../about-desktop/AboutUsDesktop.html" class="px-gutter-md py-gutter-sm rounded-full text-soft-sage hover:text-ivory-text font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">About Us</span>
+        </a>
+        <a href="#activities" class="px-gutter-md py-gutter-sm rounded-full text-soft-sage hover:text-ivory-text font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Our Activities</span>
+        </a>
+        <a href="#careers" class="px-gutter-md py-gutter-sm rounded-full text-soft-sage hover:text-ivory-text font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Careers</span>
+        </a>
+        <a href="#insights" class="px-gutter-md py-gutter-sm rounded-full text-soft-sage hover:text-ivory-text font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Insights</span>
+        </a>
+      </nav>
+
+      <!-- Right: Language Toggle & Get in Touch CTA -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="inline-flex items-center p-gutter-xs rounded-full bg-deep-forest/70 backdrop-blur-md border border-soft-sage/20" role="group" aria-label="Language selector">
+          <button type="button" data-lang="en" class="lang-btn px-gutter-sm py-gutter-xs rounded-full bg-electric-lime text-on-accent font-label text-label-sm transition-colors duration-state-change">EN</button>
+          <button type="button" data-lang="sw" class="lang-btn px-gutter-sm py-gutter-xs rounded-full text-soft-sage hover:text-ivory-text font-label text-label-sm transition-colors duration-state-change">SW</button>
+        </div>
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../contact-desktop/ContactUsDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-electric-lime text-on-accent px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02] whitespace-nowrap">
+          <span data-design-text-token="label-lg">Get in Touch</span>
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 01 — IMMERSIVE HERO -->
+    <section class="relative min-h-[1024px] flex flex-col justify-between pt-section-lg pb-gutter-xl px-page-margin-desktop overflow-hidden bg-obsidian-ground" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Background Visual & Atmospheric Overlay -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <img id="hero-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC7eCVKe4h2cRJ4s6_gAHbaNcF4a5VHUuEBMYGft3XYrj_x0H-wuW8dsSLyvUDUzJBNZmvgd5bowOQ9xNKzzaerHJ6cHAaEwhSwMivpwHdMSqqARPVZW8JQ217S2EOy0HtY7wZ2orbRixmAStANRw1eTv49JfOcXo8Rbqi4E0n8UWQkRhshgPYt01Xtlla76XmKz8L5vdnES-pTiA0T9AH-l9e0VcAixyNClNqGEZ98cVb2jH6w0g_imKzMZujGq2F-EQ" alt="Morning sunlight over lush green agricultural fields in Tanzania" class="w-full h-full object-cover hero-motion opacity-70">
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian-ground/80 via-deep-forest/60 to-obsidian-ground"></div>
+        <!-- Luminous Agricultural Contour Lines -->
+        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-80 620C180 510 380 710 690 590C1000 470 1180 580 1520 420" stroke="#D4FF3F" stroke-width="1"></path>
+          <path d="M-80 670C200 560 400 760 710 640C1020 520 1200 630 1520 470" stroke="#B7CEAA" stroke-width="0.75"></path>
+          <path d="M-80 720C220 610 420 810 730 690C1040 570 1220 680 1520 520" stroke="#B7CEAA" stroke-width="0.5"></path>
+          <path d="M120 180C380 110 560 290 860 190C1140 95 1290 220 1500 130" stroke="#B7CEAA" stroke-width="0.5"></path>
+        </svg>
+      </div>
+
+      <!-- Hero Copy & CTAs -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full pt-gutter-xl flex flex-col items-center text-center">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-deep-forest/60 backdrop-blur-md border border-soft-sage/25 mb-gutter-lg">
+          <span class="w-1.5 h-1.5 rounded-full bg-electric-lime" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-soft-sage">AGRICULTURE • TANZANIA</span>
+        </div>
+
+        <h1 data-design-text-token="display-xl" class="font-headline text-display-xl text-ivory-text text-balance max-w-4xl mb-gutter-lg">
+          Rooted in nature.<br>
+          <em class="italic text-electric-lime">Growing</em> the future.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-sage text-pretty max-w-2xl mb-gutter-xl">
+          Discover Mpanzi Agrico and our journey through agriculture, livestock and crop production in Tanzania.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md mb-section-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#activities" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-electric-lime text-on-accent px-gutter-xl py-gutter-md font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-[1.02]">
+            <span data-design-text-token="label-lg">Explore our activities</span>
+          </a>
+          <!-- COMPONENT: button-secondary -->
+          <a href="../about-desktop/AboutUsDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-deep-forest/60 backdrop-blur-md border border-soft-sage/30 text-ivory-text px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-botanical-green/50">
+            <span data-design-text-token="label-lg">Discover Mpanzi</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Lower Portion: Three Overlapping Floating Visual Panels + Controls -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <div class="grid grid-cols-12 items-end gap-gutter-md">
+          <!-- Left: Scroll indicator -->
+          <div class="col-span-2 hidden lg:flex items-center gap-gutter-sm text-soft-sage pb-gutter-md">
+            <span class="material-symbols-outlined text-body-lg text-electric-lime" aria-hidden="true">south</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Scroll to explore</span>
+          </div>
+
+          <!-- Center: 3 Overlapping Rotated Floating Panels -->
+          <div class="col-span-12 lg:col-span-8 flex items-center justify-center">
+            <!-- Panel 1 -->
+            <a href="#activities" class="group relative w-64 rounded-lg overflow-hidden bg-deep-forest/60 backdrop-blur-md border border-soft-sage/25 p-gutter-sm -rotate-3 translate-y-2 transition-transform duration-surface-enter ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:z-20">
+              <div class="aspect-[4/3] rounded-md overflow-hidden mb-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvT0XTzWqnTRMXAkixVM6KvHZ-p67WlVPq_5UqV21BtS7aipLEmyGd8Lx7cGEN6xpw8eG20NunPBvjp4uCcKJESxnvEgPexjiypQo4FyHu3j33Nph2ch7e0VfOUzvclQoAYNgUk8W7OTC7SEREUEnJ2gxeOC3CknM2NU1rWhZngEIOmClitfab7PI8xbrC2jBFPG46JsUL2amDPnwW1NZrOrN-gpYCnqlTbhtaWqvfc4qq2_pHvtmkQQ" alt="Lush green crop rows in Tanzania" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between px-gutter-xs pb-gutter-xs">
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime">01</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Crop Production</span>
+                </div>
+                <span class="material-symbols-outlined text-soft-sage group-hover:text-electric-lime" aria-hidden="true">north_east</span>
+              </div>
+            </a>
+
+            <!-- Panel 2 (Center Elevated) -->
+            <a href="#activities" class="group relative z-10 w-72 rounded-lg overflow-hidden bg-deep-forest/75 backdrop-blur-md border border-electric-lime/35 p-gutter-sm -mx-4 -translate-y-3 transition-transform duration-surface-enter ease-surface-enter hover:-translate-y-5 hover:z-20">
+              <div class="aspect-[4/3] rounded-md overflow-hidden mb-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4k20snCWT17dgXdsDL_WSQOtJsu7nfrhwYViywQ_fZz1mZ-nQdIPOczZ7UAMarAlgK2o3373jKxZvt0RqoQccqV5h4hYWjwe1kULiLz_MCfM8W0f1Yk6Loj9bOZqKUvjg7DNHIxIbAbd8MQGE-a_m9ICj6BPO_d6JLAAhNgTZL9S7JCRnZaOap-DPQsd-pyz0wZkP7chx0z4Q_x65cZwtMPhKjhBP_S9psRmYJMdJOUGkdzpnvwEpN3o" alt="Cattle grazing on misty green Tanzanian pasture" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between px-gutter-xs pb-gutter-xs">
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime">02</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Livestock Farming</span>
+                </div>
+                <span class="material-symbols-outlined text-soft-sage group-hover:text-electric-lime" aria-hidden="true">north_east</span>
+              </div>
+            </a>
+
+            <!-- Panel 3 -->
+            <a href="#life" class="group relative w-64 rounded-lg overflow-hidden bg-deep-forest/60 backdrop-blur-md border border-soft-sage/25 p-gutter-sm rotate-3 translate-y-2 transition-transform duration-surface-enter ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:z-20">
+              <div class="aspect-[4/3] rounded-md overflow-hidden mb-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDan3_OKbKv1uU2hLlqVviZlkfab7AXDCdDD7zIc_khZtIWaZnGdAp_xyoklUTNBjKDdbvlYinSSZJFfaEnJIxQPUc_sMyl765xwnu-nfpAjQDCKtzZ3Uw_L2ct4IZM5xSglTVlOEUjsea7EtTKjQNxSf-eNrl2XZMH3KTifs5q3RflRmqR5kiyGvUSnvTDULA-AI0ufslwgnVhpaI6gJrsyhftT-NV7NqXH1f-WsxIkR4te2ev6iO2" alt="Tanzanian agricultural professionals working in the field" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="flex items-center justify-between px-gutter-xs pb-gutter-xs">
+                <div>
+                  <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime">03</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Farm Life</span>
+                </div>
+                <span class="material-symbols-outlined text-soft-sage group-hover:text-electric-lime" aria-hidden="true">north_east</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Right: Video Play/Pause Control -->
+          <div class="col-span-2 hidden lg:flex items-center justify-end gap-gutter-sm pb-gutter-md">
+            <span id="motion-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-sage">AMBIENT ON</span>
+            <!-- COMPONENT: button-icon -->
+            <button id="toggle-hero-motion" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause ambient landscape motion" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-deep-forest/70 backdrop-blur-md border border-soft-sage/30 text-ivory-text transition-colors duration-state-change hover:border-electric-lime hover:text-electric-lime">
+              <span id="motion-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — COMPANY INTRODUCTION (Warm Ivory Editorial) -->
+    <section class="bg-warm-ivory text-forest-ink py-section-lg px-page-margin-desktop">
+      <div class="max-w-7xl mx-auto grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-botanical-green">01 / INTRODUCTION</span>
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-forest-ink text-balance">
+            Agriculture is where <em class="italic text-botanical-green">our story</em> begins.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-forest text-pretty max-w-prose">
+            Mpanzi Agrico is a Tanzanian agribusiness enterprise building thoughtful, resilient agricultural operations across crop cultivation and livestock stewardship. Rooted in Mkuranga, we pair respect for the land with disciplined modern practices.
+          </p>
+          <div class="pt-gutter-sm">
+            <a href="../about-desktop/AboutUsDesktop.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-forest-ink border-b border-forest-ink pb-gutter-xs hover:text-botanical-green hover:border-botanical-green transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Discover Our Story</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Layered Photography -->
+        <div class="col-span-12 lg:col-span-5 grid grid-cols-6 gap-gutter-md items-end">
+          <div class="col-span-4 rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkE6NkQpRiRI8eJx-IhaJgDjI4peH-e6BVXUVfeLNcz-MRcVqfiADIB2hjlSdFuqcI92ESYoQM7lOlBzRO72nusmqIhlEU8Qi6sGM6LJeLTFTzIhoOT278rdB7QprvE0KbiqZzMDmzZKVdcIldJeZx94pocNDLqC5D_sLgZ0aGVecg4uwC4UUsOQyZTsWRIYCGraP8cIeZftGL33ehS-n_wDqYtGoe3eNAf2ZMdnxltnBHqF4FBnIlpRbN" alt="Hands cradling rich fertile soil and a young green seedling" class="w-full h-96 object-cover">
+          </div>
+          <div class="col-span-2 rounded-lg overflow-hidden -translate-y-12">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvT0XTzWqnTRMXAkixVM6KvHZ-p67WlVPq_5UqV21BtS7aipLEmyGd8Lx7cGEN6xpw8eG20NunPBvjp4uCcKJESxnvEgPexjiypQo4FyHu3j33Nph2ch7e0VfOUzvclQoAYNgUk8W7OTC7SEREUEnJ2gxeOC3CknM2NU1rWhZngEIOmClitfab7PI8xbrC2jBFPG46JsUL2amDPnwW1NZrOrN-gpYCnqlTbhtaWqvfc4qq2_pHvtmkQQ" alt="Cultivated crop rows in morning light" class="w-full h-56 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — OUR ACTIVITIES (Interactive Numbered Showcase) -->
+    <section id="activities" class="bg-obsidian-ground text-ivory-text py-section-lg px-page-margin-desktop">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime mb-gutter-sm">02 / OUR ACTIVITIES</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-ivory-text">Cultivating across <em class="italic text-electric-lime">disciplines</em>.</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-soft-sage max-w-sm text-pretty">
+            Select an operational pillar to explore how our teams work across crops, cattle, and field infrastructure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Dynamic Large Visual -->
+          <div class="col-span-12 lg:col-span-7">
+            <div class="relative rounded-xl overflow-hidden bg-deep-forest border border-outline-dark aspect-[4/3]">
+              <img id="activity-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBvT0XTzWqnTRMXAkixVM6KvHZ-p67WlVPq_5UqV21BtS7aipLEmyGd8Lx7cGEN6xpw8eG20NunPBvjp4uCcKJESxnvEgPexjiypQo4FyHu3j33Nph2ch7e0VfOUzvclQoAYNgUk8W7OTC7SEREUEnJ2gxeOC3CknM2NU1rWhZngEIOmClitfab7PI8xbrC2jBFPG46JsUL2amDPnwW1NZrOrN-gpYCnqlTbhtaWqvfc4qq2_pHvtmkQQ" alt="Crop production fields at Mpanzi Agrico" class="w-full h-full object-cover transition-opacity duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-ground/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-gutter-xl flex items-end justify-between gap-gutter-lg">
+                <div>
+                  <span id="activity-code" data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-electric-lime mb-gutter-xs">PILLAR 01</span>
+                  <p id="activity-caption" data-design-text-token="body-lg" class="font-body text-body-lg text-ivory-text max-w-lg">
+                    Structured seasonal cultivation focused on soil vitality, disciplined irrigation, and dependable harvest quality.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Numbered List -->
+          <div class="col-span-12 lg:col-span-5 flex flex-col divide-y divide-outline-dark border-t border-b border-outline-dark">
+            <button type="button" data-activity="0" class="activity-item text-left py-gutter-xl px-gutter-md flex items-start justify-between gap-gutter-md transition-colors duration-state-change hover:bg-deep-forest/40 bg-deep-forest/50">
+              <div class="flex items-baseline gap-gutter-lg">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-electric-lime">01</span>
+                <div>
+                  <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-ivory-text">Crop Production</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-soft-sage mt-gutter-xs">Soil preparation, seasonal planting &amp; harvest stewardship</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-electric-lime mt-gutter-sm" aria-hidden="true">north_east</span>
+            </button>
+
+            <button type="button" data-activity="1" class="activity-item text-left py-gutter-xl px-gutter-md flex items-start justify-between gap-gutter-md transition-colors duration-state-change hover:bg-deep-forest/40">
+              <div class="flex items-baseline gap-gutter-lg">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-sage">02</span>
+                <div>
+                  <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-ivory-text">Livestock Farming</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-soft-sage mt-gutter-xs">Pasture-led cattle care, grazing rotation &amp; herd wellbeing</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-soft-sage mt-gutter-sm" aria-hidden="true">north_east</span>
+            </button>
+
+            <button type="button" data-activity="2" class="activity-item text-left py-gutter-xl px-gutter-md flex items-start justify-between gap-gutter-md transition-colors duration-state-change hover:bg-deep-forest/40">
+              <div class="flex items-baseline gap-gutter-lg">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-sage">03</span>
+                <div>
+                  <span data-design-text-token="headline-md" class="block font-headline text-headline-md text-ivory-text">Agricultural Operations</span>
+                  <span data-design-text-token="body-sm" class="block font-body text-body-sm text-soft-sage mt-gutter-xs">Field logistics, equipment maintenance &amp; water systems</span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-soft-sage mt-gutter-sm" aria-hidden="true">north_east</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — OUR APPROACH (Experimental Editorial Composition) -->
+    <section class="bg-warm-ivory text-forest-ink py-section-lg px-page-margin-desktop relative overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-12 gap-gutter-xl items-start">
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-botanical-green">03 / OUR APPROACH</span>
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-forest-ink text-balance">
+            Proposed commitments <em class="italic text-botanical-green">guiding</em> every season.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest text-pretty max-w-prose">
+            These principles represent the values and operational commitments Mpanzi Agrico works toward across our farms and surrounding communities.
+          </p>
+          <!-- Subtle Botanical Contour Illustration -->
+          <svg class="w-48 h-48 text-botanical-green/20 mt-gutter-lg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"></circle>
+            <path d="M100 25C65 60 65 140 100 175C135 140 135 60 100 25Z" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M25 100C60 65 140 65 175 100C140 135 60 135 25 100Z" stroke="currentColor" stroke-width="1.2"></path>
+          </svg>
+        </div>
+
+        <div class="col-span-12 lg:col-span-7 flex flex-col divide-y divide-outline-light border-t border-b border-outline-light">
+          <div class="py-gutter-lg flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md group">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-ink group-hover:italic group-hover:text-botanical-green transition-colors duration-state-change">Responsible agriculture</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest max-w-sm">Balancing productive yields with patient, long-term soil care.</p>
+          </div>
+          <div class="py-gutter-lg flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md group">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-ink group-hover:italic group-hover:text-botanical-green transition-colors duration-state-change">Animal welfare</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest max-w-sm">Prioritizing calm handling, open pasture access, and attentive herd health.</p>
+          </div>
+          <div class="py-gutter-lg flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md group">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-ink group-hover:italic group-hover:text-botanical-green transition-colors duration-state-change">Environmental responsibility</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest max-w-sm">Respecting local watersheds, native shade trees, and coastal biodiversity.</p>
+          </div>
+          <div class="py-gutter-lg flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md group">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-ink group-hover:italic group-hover:text-botanical-green transition-colors duration-state-change">Innovation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest max-w-sm">Applying practical field data, irrigation planning, and modern agronomy.</p>
+          </div>
+          <div class="py-gutter-lg flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md group">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-ink group-hover:italic group-hover:text-botanical-green transition-colors duration-state-change">Community development</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-muted-forest max-w-sm">Building shared opportunity and local agricultural skills in Mkuranga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — LIFE AT MPANZI (Horizontal Draggable Gallery) -->
+    <section id="life" class="bg-deep-forest text-ivory-text py-section-lg overflow-hidden">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+        <div>
+          <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime mb-gutter-sm">04 / LIFE AT MPANZI</span>
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-ivory-text">Moments from <em class="italic text-electric-lime">the field</em>.</h2>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-soft-sage">DRAG OR SCROLL HORIZONTALLY →</span>
+      </div>
+
+      <div id="life-gallery" class="flex items-end gap-gutter-lg px-page-margin-desktop overflow-x-auto pb-gutter-lg cursor-grab active:cursor-grabbing select-none">
+        <figure class="shrink-0 w-96 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg overflow-hidden aspect-[4/3] bg-obsidian-ground">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7eCVKe4h2cRJ4s6_gAHbaNcF4a5VHUuEBMYGft3XYrj_x0H-wuW8dsSLyvUDUzJBNZmvgd5bowOQ9xNKzzaerHJ6cHAaEwhSwMivpwHdMSqqARPVZW8JQ217S2EOy0HtY7wZ2orbRixmAStANRw1eTv49JfOcXo8Rbqi4E0n8UWQkRhshgPYt01Xtlla76XmKz8L5vdnES-pTiA0T9AH-l9e0VcAixyNClNqGEZ98cVb2jH6w0g_imKzMZujGq2F-EQ" alt="Early morning mist over Tanzanian farmland" class="w-full h-full object-cover pointer-events-none">
+          </div>
+          <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage">01 — Dawn across the Mkuranga fields</figcaption>
+        </figure>
+
+        <figure class="shrink-0 w-72 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg overflow-hidden aspect-[3/4] bg-obsidian-ground">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkE6NkQpRiRI8eJx-IhaJgDjI4peH-e6BVXUVfeLNcz-MRcVqfiADIB2hjlSdFuqcI92ESYoQM7lOlBzRO72nusmqIhlEU8Qi6sGM6LJeLTFTzIhoOT278rdB7QprvE0KbiqZzMDmzZKVdcIldJeZx94pocNDLqC5D_sLgZ0aGVecg4uwC4UUsOQyZTsWRIYCGraP8cIeZftGL33ehS-n_wDqYtGoe3eNAf2ZMdnxltnBHqF4FBnIlpRbN" alt="Inspecting fertile soil and seedlings" class="w-full h-full object-cover pointer-events-none">
+          </div>
+          <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage">02 — Soil preparation &amp; seedling care</figcaption>
+        </figure>
+
+        <figure class="shrink-0 w-96 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg overflow-hidden aspect-[16/10] bg-obsidian-ground">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4k20snCWT17dgXdsDL_WSQOtJsu7nfrhwYViywQ_fZz1mZ-nQdIPOczZ7UAMarAlgK2o3373jKxZvt0RqoQccqV5h4hYWjwe1kULiLz_MCfM8W0f1Yk6Loj9bOZqKUvjg7DNHIxIbAbd8MQGE-a_m9ICj6BPO_d6JLAAhNgTZL9S7JCRnZaOap-DPQsd-pyz0wZkP7chx0z4Q_x65cZwtMPhKjhBP_S9psRmYJMdJOUGkdzpnvwEpN3o" alt="Cattle grazing peacefully on green pasture" class="w-full h-full object-cover pointer-events-none">
+          </div>
+          <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage">03 — Morning pasture rotation</figcaption>
+        </figure>
+
+        <figure class="shrink-0 w-80 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg overflow-hidden aspect-[4/3] bg-obsidian-ground">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDan3_OKbKv1uU2hLlqVviZlkfab7AXDCdDD7zIc_khZtIWaZnGdAp_xyoklUTNBjKDdbvlYinSSZJFfaEnJIxQPUc_sMyl765xwnu-nfpAjQDCKtzZ3Uw_L2ct4IZM5xSglTVlOEUjsea7EtTKjQNxSf-eNrl2XZMH3KTifs5q3RflRmqR5kiyGvUSnvTDULA-AI0ufslwgnVhpaI6gJrsyhftT-NV7NqXH1f-WsxIkR4te2ev6iO2" alt="Farm team reviewing crop progress" class="w-full h-full object-cover pointer-events-none">
+          </div>
+          <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage">04 — Field team collaboration</figcaption>
+        </figure>
+
+        <figure class="shrink-0 w-96 flex flex-col gap-gutter-sm">
+          <div class="rounded-lg overflow-hidden aspect-[4/3] bg-obsidian-ground">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuq-PHRnznyCJs-P3d4ebi8zIOYoYuKuQ8cplL-8knoQxtrRGVGgZf7-uE5fh2bKIiSEBxgrMO6KQ3MtagPNv1dOHx2bfwcZjkvWPasSF9Xu0q8y5pw1LcHrGyhbKRhlaZzT8ij9uqCCDZXT715gIWjEaxxh-qauOJzUoI59XUlebsxcv3sE7baJPslOu0ly0Y0pS4t5UQat3u42AzE_gKFatVQZ9MlXOeK3QWZWZVwYQV8n3IB2LFIXw" alt="Agricultural machinery in operation" class="w-full h-full object-cover pointer-events-none">
+          </div>
+          <figcaption data-design-text-token="body-sm" class="font-body text-body-sm text-soft-sage">05 — Field operations &amp; equipment</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — CAREERS -->
+    <section id="careers" class="bg-warm-ivory text-forest-ink py-section-lg px-page-margin-desktop">
+      <div class="max-w-7xl mx-auto rounded-xl bg-light-surface-container border border-outline-light p-gutter-xl lg:p-section-sm grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-botanical-green">05 / CAREERS</span>
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg text-forest-ink">Grow <em class="italic text-botanical-green">with us</em>.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-forest text-pretty max-w-prose">
+            Discover opportunities to build your career in agriculture at Mpanzi Agrico. Our upcoming careers portal will support open job listings, individual vacancy details, online applications, and CV uploads.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-gutter-md">
+          <a href="../contact-desktop/ContactUsDesktop.html#enquiry-form" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-forest-ink text-warm-ivory px-gutter-xl py-gutter-md font-label text-label-lg hover:bg-botanical-green transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Explore Careers</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+          </a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted-forest">Express interest or submit a speculative enquiry via Contact Us.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — INSIGHTS AND NEWSLETTER -->
+    <section id="insights" class="bg-gradient-to-br from-obsidian-ground via-deep-forest to-botanical-green text-ivory-text py-section-lg px-page-margin-desktop relative overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-12 gap-gutter-xl">
+        <!-- Editorial Insights Preview -->
+        <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-lime">06 / INSIGHTS &amp; UPDATES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-ivory-text">Notes from Mkuranga.</h2>
+          <div class="flex flex-col divide-y divide-soft-sage/20 border-t border-b border-soft-sage/20">
+            <article class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-electric-lime mb-gutter-xs">FIELD UPDATE</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Preparing soil beds ahead of the coastal rains</h3>
+              </div>
+              <span class="material-symbols-outlined text-soft-sage shrink-0" aria-hidden="true">north_east</span>
+            </article>
+            <article class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-electric-lime mb-gutter-xs">LIVESTOCK</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Rotational grazing practices for pasture resilience</h3>
+              </div>
+              <span class="material-symbols-outlined text-soft-sage shrink-0" aria-hidden="true">north_east</span>
+            </article>
+            <article class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-electric-lime mb-gutter-xs">ANNOUNCEMENT</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-ivory-text">Building long-term partnerships in Nyangunguti Village</h3>
+              </div>
+              <span class="material-symbols-outlined text-soft-sage shrink-0" aria-hidden="true">north_east</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Integrated Newsletter Experience -->
+        <div class="col-span-12 lg:col-span-6 rounded-xl bg-obsidian-ground/60 backdrop-blur-md border border-soft-sage/25 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div>
+            <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase text-electric-lime mb-gutter-sm">NEWSLETTER</span>
+            <h3 data-design-text-token="display-lg" class="font-headline text-display-lg text-ivory-text mb-gutter-md">Fresh from <em class="italic text-electric-lime">the fields</em>.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-soft-sage text-pretty">
+              Receive seasonal dispatches, farm announcements, and perspectives on Tanzanian agriculture directly in your inbox.
+            </p>
+          </div>
+
+          <form id="newsletter-form" class="flex flex-col gap-gutter-md" novalidate>
+            <div class="flex flex-col sm:flex-row gap-gutter-sm">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input id="newsletter-email" type="email" required placeholder="you@organisation.co.tz" class="flex-1 rounded-full bg-deep-forest/80 border border-soft-sage/30 px-gutter-lg py-gutter-md font-body text-body-md text-ivory-text placeholder:text-muted-sage focus:border-electric-lime focus:ring-2 focus:ring-electric-lime/30 focus:outline-none">
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-electric-lime text-on-accent px-gutter-xl py-gutter-md font-label text-label-lg hover:scale-[1.02] transition-transform duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg">Subscribe</span>
+              </button>
+            </div>
+            <p id="newsletter-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-electric-lime">
+              Please enter a valid email address to subscribe.
+            </p>
+            <p id="newsletter-success" role="status" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-electric-lime">
+              Thank you — your email has been recorded for Mpanzi Agrico field dispatches.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-sage">
+              We respect your privacy. Unsubscribe at any time.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="bg-deep-forest text-ivory-text pt-section-lg pb-gutter-lg px-page-margin-desktop overflow-hidden border-t border-outline-dark">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-12 gap-gutter-xl pb-section-sm border-b border-outline-dark">
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <svg class="w-7 h-7 text-electric-lime" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 4C10.5 4 6 8.5 6 14C6 21 16 28 16 28C16 28 26 21 26 14C26 8.5 21.5 4 16 4Z" stroke="currentColor" stroke-width="1.75"></path>
+              <path d="M16 9V23M16 14C13 14 11 11.5 11 11.5M16 17C19 17 21 14.5 21 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-ivory-text">Mpanzi Agrico</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-soft-sage max-w-xs">
+            Nyangunguti Village, Mkuranga District, Coast Region, Tanzania.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-muted-sage">
+            info@mpanziagrico.co.tz (Placeholder) • +255 000 000 000 (Placeholder)
+          </p>
+        </div>
+
+        <div class="col-span-6 lg:col-span-2 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-lime mb-gutter-xs">Company</span>
+          <a href="HomeDesktop.html" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Home</a>
+          <a href="../about-desktop/AboutUsDesktop.html" class="font-body text-body-md text-soft-sage hover:text-ivory-text">About Us</a>
+          <a href="#careers" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Careers</a>
+          <a href="../contact-desktop/ContactUsDesktop.html" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Contact Us</a>
+        </div>
+
+        <div class="col-span-6 lg:col-span-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-electric-lime mb-gutter-xs">Activities</span>
+          <a href="#activities" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Crop Production</a>
+          <a href="#activities" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Livestock Farming</a>
+          <a href="#activities" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Agricultural Operations</a>
+          <a href="#insights" class="font-body text-body-md text-soft-sage hover:text-ivory-text">Insights</a>
+        </div>
+
+        <div class="col-span-12 lg:col-span-3 flex flex-col gap-gutter-sm items-start lg:items-end justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <a href="#insights" class="font-label text-label-lg text-soft-sage hover:text-electric-lime">Instagram</a>
+            <a href="#insights" class="font-label text-label-lg text-soft-sage hover:text-electric-lime">LinkedIn</a>
+          </div>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;});return false;" class="inline-flex items-center gap-gutter-xs rounded-full border border-soft-sage/30 px-gutter-md py-gutter-sm font-label text-label-lg text-ivory-text hover:border-electric-lime hover:text-electric-lime transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Back to top</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-lg text-muted-sage font-body text-body-sm">
+        <span>© 2026 Mpanzi Agrico. All rights reserved.</span>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../contact-desktop/ContactUsDesktop.html" class="hover:text-ivory-text">Privacy Policy</a>
+          <a href="../contact-desktop/ContactUsDesktop.html" class="hover:text-ivory-text">Terms &amp; Conditions</a>
+        </div>
+      </div>
+
+      <!-- Oversized Partially Cropped MPANZI Wordmark -->
+      <div class="pt-gutter-md -mb-12 select-none pointer-events-none text-center overflow-hidden" aria-hidden="true">
+        <span class="font-headline text-display-xl tracking-tight text-botanical-green/35 uppercase">MPANZI</span>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="d92dccd7fdca4517===../../images/crop_production.jpg|||bbacc7e2414aec30===../../images/livestock_cattle.jpg|||d539a9b102f3002a===../../images/agri_operations.jpg">
+    // Interactive Activities Switcher
+    const activities = [
+      {
+        code: 'PILLAR 01',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBvT0XTzWqnTRMXAkixVM6KvHZ-p67WlVPq_5UqV21BtS7aipLEmyGd8Lx7cGEN6xpw8eG20NunPBvjp4uCcKJESxnvEgPexjiypQo4FyHu3j33Nph2ch7e0VfOUzvclQoAYNgUk8W7OTC7SEREUEnJ2gxeOC3CknM2NU1rWhZngEIOmClitfab7PI8xbrC2jBFPG46JsUL2amDPnwW1NZrOrN-gpYCnqlTbhtaWqvfc4qq2_pHvtmkQQ',
+        alt: 'Crop production fields at Mpanzi Agrico',
+        caption: 'Structured seasonal cultivation focused on soil vitality, disciplined irrigation, and dependable harvest quality.'
+      },
+      {
+        code: 'PILLAR 02',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrD4k20snCWT17dgXdsDL_WSQOtJsu7nfrhwYViywQ_fZz1mZ-nQdIPOczZ7UAMarAlgK2o3373jKxZvt0RqoQccqV5h4hYWjwe1kULiLz_MCfM8W0f1Yk6Loj9bOZqKUvjg7DNHIxIbAbd8MQGE-a_m9ICj6BPO_d6JLAAhNgTZL9S7JCRnZaOap-DPQsd-pyz0wZkP7chx0z4Q_x65cZwtMPhKjhBP_S9psRmYJMdJOUGkdzpnvwEpN3o',
+        alt: 'Cattle grazing on misty green Tanzanian pasture',
+        caption: 'Pasture-led cattle farming grounded in attentive herd welfare, rotational grazing, and natural forage.'
+      },
+      {
+        code: 'PILLAR 03',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuq-PHRnznyCJs-P3d4ebi8zIOYoYuKuQ8cplL-8knoQxtrRGVGgZf7-uE5fh2bKIiSEBxgrMO6KQ3MtagPNv1dOHx2bfwcZjkvWPasSF9Xu0q8y5pw1LcHrGyhbKRhlaZzT8ij9uqCCDZXT715gIWjEaxxh-qauOJzUoI59XUlebsxcv3sE7baJPslOu0ly0Y0pS4t5UQat3u42AzE_gKFatVQZ9MlXOeK3QWZWZVwYQV8n3IB2LFIXw',
+        alt: 'Modern agricultural equipment operating in Tanzania',
+        caption: 'Integrated field logistics, water management, and equipment readiness supporting every agricultural cycle.'
+      }
+    ];
+
+    const actButtons = document.querySelectorAll('.activity-item');
+    const actImg = document.getElementById('activity-img');
+    const actCode = document.getElementById('activity-code');
+    const actCaption = document.getElementById('activity-caption');
+
+    actButtons.forEach((btn) => {
+      const activate = () => {
+        const idx = Number(btn.dataset.activity);
+        const item = activities[idx];
+        actImg.src = item.img;
+        actImg.alt = item.alt;
+        actCode.textContent = item.code;
+        actCaption.textContent = item.caption;
+        actButtons.forEach((b) => b.classList.remove('bg-deep-forest/50'));
+        btn.classList.add('bg-deep-forest/50');
+      };
+      btn.addEventListener('click', activate);
+      btn.addEventListener('mouseenter', activate);
+    });
+
+    // Hero Motion Play/Pause
+    const motionBtn = document.getElementById('toggle-hero-motion');
+    const heroImg = document.getElementById('hero-bg-img');
+    const motionIcon = document.getElementById('motion-icon');
+    const motionLabel = document.getElementById('motion-label');
+    let playing = true;
+    motionBtn?.addEventListener('click', () => {
+      playing = !playing;
+      heroImg.style.animationPlayState = playing ? 'running' : 'paused';
+      motionIcon.textContent = playing ? 'pause' : 'play_arrow';
+      motionLabel.textContent = playing ? 'AMBIENT ON' : 'PAUSED';
+    });
+
+    // Newsletter Validation
+    const nlForm = document.getElementById('newsletter-form');
+    const nlEmail = document.getElementById('newsletter-email');
+    const nlError = document.getElementById('newsletter-error');
+    const nlSuccess = document.getElementById('newsletter-success');
+    nlForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = nlEmail.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      nlError.hidden = valid;
+      nlSuccess.hidden = !valid;
+      if (valid) nlEmail.value = '';
+    });
+
+    // Language Toggle
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.classList.remove('bg-electric-lime', 'text-on-accent');
+          b.classList.add('text-soft-sage');
+        });
+        btn.classList.add('bg-electric-lime', 'text-on-accent');
+        btn.classList.remove('text-soft-sage');
+      });
+    });
+
+    // Horizontal Drag Gallery
+    const gallery = document.getElementById('life-gallery');
+    let isDown = false, startX = 0, scrollLeft = 0;
+    gallery?.addEventListener('mousedown', (e) => { isDown = true; startX = e.pageX - gallery.offsetLeft; scrollLeft = gallery.scrollLeft; });
+    gallery?.addEventListener('mouseleave', () => { isDown = false; });
+    gallery?.addEventListener('mouseup', () => { isDown = false; });
+    gallery?.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - gallery.offsetLeft;
+      gallery.scrollLeft = scrollLeft - (x - startX) * 1.4;
+    });
+  </script>
+
+
+</body></html>
